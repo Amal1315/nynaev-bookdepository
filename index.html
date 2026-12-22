@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BookDepository</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="BookDepository">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-180.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="listScreen">
+    <header>
+      <h1>BookDepository</h1>
+      <p class="sub"><span id="count"></span> <button type="button" id="toggleCount"></button></p>
+    </header>
+    <div id="covers"></div>
+    <p id="empty">Список пуст. Добавьте первую книгу.</p>
+    <footer>Приложение сделал Нынаев</footer>
+    <button type="button" id="new" aria-label="Новая книга">+</button>
+  </section>
+  <!-- Экран одной книги -->
+  <section id="bookScreen" hidden>
+    <div class="bar">
+      <button type="button" id="back">Все книги</button>
+      <div class="turn">
+        <button type="button" id="prev" aria-label="Предыдущая книга">‹</button>
+        <span id="position"></span>
+        <button type="button" id="next" aria-label="Следующая книга">›</button>
+      </div>
+    </div>
+    <form id="book">
+      <div class="pair">
+      <div class="cover">
+        <button type="button" id="photoButton" aria-label="Увеличить фото" hidden><img id="photo" alt="Фото обложки"></button>
+        <span id="noPhoto">Фото обложки пока нет</span>
+      </div>
+      <div class="shoot">
+        <label class="file">Сфотографировать<input type="file" id="camera" accept="image/*" capture="environment"></label>
+        <label class="file">Из галереи<input type="file" id="gallery" accept="image/*"></label>
+      </div>
+      </div>
+      <label class="title">Заголовок<input name="title" maxlength="80" autocomplete="off" placeholder="Введите название книги"></label>
+      <div class="when">
+        <label>Дата начала<input type="date" name="date"></label>
+        <label>Время<input type="time" name="time"></label>
+      </div>
+      <label class="read"><input type="checkbox" name="read"><span>Прочтена?</span></label>
+      <button type="button" id="report">Отправить отчёт о прочтении</button>
+      <button type="button" id="delete">Удалить книгу</button>
+    </form>
+  </section>
+
+  <!-- Увеличенное фото -->
+  <dialog id="zoom"><img id="bigPhoto" alt="Фото обложки"></dialog>
+
+  <script src="books.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
